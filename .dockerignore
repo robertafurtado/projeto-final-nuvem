@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+*.pub
+.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+.coverage
+reports
+coverage.xml
+tests
+scripts
+README.md
