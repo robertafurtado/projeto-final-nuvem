@@ -1,6 +1,7 @@
 # Relatório - Projeto final de Computação em Nuvem
 
 Aluna: Roberta Albuquerque de Sá Furtado - 22552916
+
 Trabalho individual.
 
 ## Links
@@ -9,6 +10,7 @@ Trabalho individual.
 - Aplicação: http://3.144.118.219:8000/ (a porta 8000 está liberada só para o meu IP, se precisar acessar é só me passar o IP que eu libero)
 - Primeiro deploy com os quatro jobs verdes: https://github.com/robertafurtado/projeto-final-nuvem/actions/runs/47237728728
 - Segundo deploy, usado no teste de persistência: https://github.com/robertafurtado/projeto-final-nuvem/actions/runs/47238966576
+- Os runs #4 e #5, disparados pelos commits do relatório, também ficaram verdes.
 
 ## O que eu fiz
 
@@ -55,9 +57,17 @@ Também testei que o banco só responde de dentro da VPC: da EC2 a porta 5432 do
 
 ![Security group do RDS](evidencias/sg-rds.jpg)
 
+## Secrets e variables
+
+No ambiente `DES` ficaram 5 secrets e as 8 variables do roteiro.
+
+![Secrets do ambiente DES](evidencias/des-secrets.jpg)
+
+![Variables do ambiente DES](evidencias/des-variables.jpg)
+
 ## Pipeline e ECR
 
-Os quatro jobs ficaram verdes na main: Qualidade e testes, Build e teste com PostgreSQL, Publicar imagem no Amazon ECR e Deploy na EC2 e conexao com RDS. A imagem foi publicada no ECR com a tag do commit `163901919c8376354965332d31ce81b2f0c652ad`, que é a mesma imagem que está rodando na EC2.
+Os quatro jobs ficaram verdes na main: Qualidade e testes, Build e teste com PostgreSQL, Publicar imagem no Amazon ECR e Deploy na EC2 e conexao com RDS. A imagem foi publicada no ECR com a tag do commit `163901919c8376354965332d31ce81b2f0c652ad`, e foi essa imagem que o deploy colocou na EC2.
 
 ![Quatro jobs verdes](evidencias/actions.jpg)
 
@@ -65,9 +75,10 @@ Os quatro jobs ficaram verdes na main: Qualidade e testes, Build e teste com Pos
 
 ## Aplicação e /health
 
-A aplicação abre no navegador com "Banco conectado" e o `/health` responde:
+A aplicação abre no navegador com "Banco conectado" e o `/health` responde ([evidencias/health-curl.txt](evidencias/health-curl.txt)):
 
 ```
+$ curl http://3.144.118.219:8000/health
 {"status":"ok","database":"connected"}
 ```
 
@@ -84,6 +95,8 @@ A aplicação abre no navegador com "Banco conectado" e o `/health` responde:
 3. Atualizei a página e a tarefa continuou lá. O container agora é o `77160e95558b` ([evidencias/persistencia-depois.txt](evidencias/persistencia-depois.txt)). Isso mostra que os dados ficam no RDS e não dentro do container.
 
 ![Tarefa depois do novo deploy](evidencias/app-depois.jpg)
+
+Nos deploys seguintes (#4 e #5) o container foi trocado de novo e a tarefa continuou.
 
 4. Testei também com uma segunda tarefa fictícia: concluí, reabri e depois excluí.
 

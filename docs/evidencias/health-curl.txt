@@ -1,0 +1,2 @@
+$ curl http://3.144.118.219:8000/health
+{"status":"ok","database":"connected"}
