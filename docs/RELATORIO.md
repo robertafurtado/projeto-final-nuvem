@@ -105,9 +105,3 @@ Nos deploys seguintes (#4 e #5) o container foi trocado de novo e a tarefa conti
 ![Tarefa reaberta](evidencias/tarefa-reaberta.jpg)
 
 ![Tarefa excluída](evidencias/tarefa-excluida.jpg)
-
-## Custos e encerramento
-
-Usei só recursos pequenos (t3.micro, db.t4g.micro, 8 GiB na EC2 e 20 GiB no RDS) e criei um budget de US$ 5 com alerta por e-mail. Pelos preços de referência fica em torno de US$ 1 por dia com tudo ligado, e sai dos créditos do plano gratuito.
-
-Depois da avaliação vou terminar a EC2, excluir o RDS sem snapshot final, apagar o repositório do ECR com as imagens, conferir se não sobrou volume ou snapshot, apagar os security groups, a chave de acesso e o usuário IAM, e remover os secrets do ambiente `DES`.
