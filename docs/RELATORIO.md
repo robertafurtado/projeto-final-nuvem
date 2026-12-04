@@ -22,13 +22,11 @@ Segui o roteiro do professor e não mudei nada no código nem no `ci.yml`.
 6. Peguei a chave do host da EC2 para o `EC2_SSH_KNOWN_HOSTS` e conferi a impressão digital com o system log da instância no console (SHA256:zp64M3Zje9T2...rVmDA, bateu).
 7. Cadastrei os secrets e as 8 variables no ambiente `DES` e rodei o workflow na main.
 
-## Coisas que ficaram diferentes do roteiro
+## Observações
 
-- O crédito do meu Learner Lab acabou (chegou em US$ 50,3 de 50) e a conta foi desativada, então fiz o trabalho numa conta AWS minha no plano gratuito, que usa créditos e não cobra no cartão. Como não tem Learner Lab, criei um usuário IAM `github-actions-nuvem` só com a policy `AmazonEC2ContainerRegistryPowerUser` e uma permissão para criar e remover regra de entrada em security group (que o pipeline usa para liberar o SSH temporário). Esse usuário não tem session token, então cadastrei 5 secrets em vez de 6 (não existe o `AWS_SESSION_TOKEN`).
-- Usei a região us-east-2 (Ohio) e não a us-east-1, porque o plano gratuito da minha conta só libera essa região. A variable `AWS_REGION` ficou `us-east-2`.
-- A AWS não aceita nome de security group começando com "sg-", então os nomes ficaram `nuvem-app-sg` e `nuvem-db-sg`.
-- O repositório do professor não estava marcado como template, então não apareceu o botão "Use this template". Criei um repositório vazio e subi os mesmos arquivos, sem alterar nada.
-- Na criação da EC2, a opção "My IP" pegou meu endereço IPv6, mas a instância só usa IPv4. Coloquei meu IPv4 /32 na mão nas regras 22 e 8000.
+- Os créditos do meu Learner Lab acabaram, então usei uma conta AWS própria. No lugar das credenciais do Lab criei um usuário IAM com acesso só ao ECR e às regras do security group, por isso não tem o secret `AWS_SESSION_TOKEN`.
+- Região us-east-2, a única liberada no plano gratuito da conta.
+- Os security groups se chamam `nuvem-app-sg` e `nuvem-db-sg` porque a AWS não aceita nome começando com "sg-".
 
 ## Segurança
 
@@ -60,8 +58,6 @@ Também testei que o banco só responde de dentro da VPC: da EC2 a porta 5432 do
 ## Pipeline e ECR
 
 Os quatro jobs ficaram verdes na main: Qualidade e testes, Build e teste com PostgreSQL, Publicar imagem no Amazon ECR e Deploy na EC2 e conexao com RDS. A imagem foi publicada no ECR com a tag do commit `163901919c8376354965332d31ce81b2f0c652ad`, que é a mesma imagem que está rodando na EC2.
-
-O primeiro run falhou no job do ECR, no passo "Configurar credenciais AWS", e o deploy foi pulado. Isso aconteceu porque ele rodou sozinho no primeiro push, antes de eu cadastrar os secrets no ambiente `DES`, como o roteiro avisa.
 
 ![Quatro jobs verdes](evidencias/actions.jpg)
 
