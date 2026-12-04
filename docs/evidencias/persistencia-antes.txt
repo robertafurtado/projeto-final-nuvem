@@ -1,0 +1,9 @@
+ubuntu@ip-172-31-11-237:~$ docker ps
+CONTAINER ID   IMAGE                                                                                                       COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+2b9781f74f6e   816122929496.dkr.ecr.us-east-2.amazonaws.com/projeto-final-nuvem:163901919c8376354965332d31ce81b2f0c652ad   "uvicorn app.main:ap…"   4 minutes ago   Up 4 minutes   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   projeto-final-nuvem
+
+ubuntu@ip-172-31-11-237:~$ curl http://localhost:8000/health
+{"status":"ok","database":"connected"}
+
+ubuntu@ip-172-31-11-237:~$ curl http://localhost:8000/api/tasks
+[{"id":1,"title":"Teste de persistência - Roberta","done":false}]
